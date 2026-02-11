@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Indecente</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative; 
+            z-index: 10;
+        }
+
+        #minion-image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: #d81b60;
+            color: white;
+            font-weight: bold;
+            z-index: 100;
+        }
+        
+        #yes-btn:hover {
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.6);
+        }
+
+        #no-btn {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        #success-message {
+            display: none;
+            color: #d81b60;
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="minion-image" 
+             src="minion_triste.gif" 
+             alt="Minion triste">
+        
+        <h1 id="question-text">¿Quieres ser mi San Valentín?</h1>
+
+        <div class="button-group" id="buttons-container">
+            <button id="yes-btn">Sí</button>
+            <button id="no-btn">No</button>
+        </div>
+
+        <div id="success-message">
+            ¡Sabía que dirías que sí!
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const minionImage = document.getElementById('minion-image');
+        const questionText = document.getElementById('question-text');
+        const buttonsContainer = document.getElementById('buttons-container');
+        const successMessage = document.getElementById('success-message');
+
+        const frases = [
+            "No",
+            "Estás segura?",
+            "¿enserio?",
+            "segurísima?",
+            "aea",
+            "oe ya p di que sí",
+            "XD",
+            "ok",
+            "enserio???",
+            ":c",
+            "💔"
+        ];
+
+        let contadorClicks = 0;
+        let tamanoFuente = 1.2;
+
+        noBtn.addEventListener('click', function() {
+            contadorClicks++;
+            tamanoFuente += 0.5;
+            yesBtn.style.fontSize = tamanoFuente + 'em';
+            const nuevoPadding = 15 + (contadorClicks * 5);
+            yesBtn.style.padding = `${nuevoPadding}px ${nuevoPadding * 2}px`;
+
+            if (contadorClicks < frases.length) {
+                noBtn.innerText = frases[contadorClicks];
+            } else {
+                noBtn.innerText = frases[frases.length - 1];
+            }
+        });
+
+        yesBtn.addEventListener('click', function() {
+            buttonsContainer.style.display = 'none';
+            questionText.style.display = 'none';
+
+            // AHORA USAMOS EL SEGUNDO ARCHIVO LOCAL QUE DESCARGASTE
+            minionImage.src = "minion_feliz.gif"; 
+            
+            successMessage.style.display = 'block';
+
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        });
+    </script>
+</body>
+</html>
